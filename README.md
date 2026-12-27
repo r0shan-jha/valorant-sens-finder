@@ -2,11 +2,15 @@
 
 A small browser game that helps you find your Valorant mouse sensitivity. You play short aim drills at several hidden sensitivities. The app compares your scores and recommends one.
 
-It runs on your own computer. There is nothing to install and no account. Your settings and results stay in your browser.
+**Play it here: https://r0shan-jha.github.io/valorant-sens-finder/**
+
+It runs in your browser. There is nothing to install and no account. Your settings and results stay in your browser.
 
 ## How to start
 
 You need a desktop computer, a mouse and a browser. It was tested in Microsoft Edge on Windows.
+
+Open the link above to play. To keep a copy on your computer instead:
 
 1. On this GitHub page, click the green **Code** button, then **Download ZIP**.
 2. Extract the ZIP file.
