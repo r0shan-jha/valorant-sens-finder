@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1 { margin: 0 0 8px; font-size: 28px; }
+h2 { margin: 32px 0 8px; font-size: 20px; }
+.note { color: #aab4c0; font-size: 14px; }
+.error { min-height: 1.5em; color: #ff8a8e; }
+
+.fields { display: flex; flex-wrap: wrap; gap: 16px; }
+.fields label { flex: 1 1 200px; }
+.fields input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #56606d;
+  border-radius: 6px;
+  background: #161b22;
+  color: inherit;
+  font: inherit;
+}
+
+fieldset { border: 1px solid #39424e; border-radius: 6px; }
+fieldset label { display: block; padding: 4px 0; }
+
+button {
+  margin-right: 8px;
+  padding: 10px 18px;
+  border: 1px solid #ff5a5f;
+  border-radius: 6px;
+  background: #ff5a5f;
+  color: #14070a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.secondary { background: transparent; border-color: #56606d; color: #e6edf3; }
+button:hover { filter: brightness(1.12); }
+:focus-visible { outline: 2px solid #7dfcff; outline-offset: 2px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #2b323c; text-align: left; }
+
+#recommended-sens { margin: 0; font-size: 64px; font-weight: 700; line-height: 1.1; }
+#recommended-sens, #graph { color: #3fb950; }
+#graph { display: block; width: 100%; height: 360px; margin-top: 24px; }
+#again-btn { margin-top: 24px; }
+
+#screen-game { position: fixed; inset: 0; overflow: hidden; user-select: none; }
+#game-canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+/* The text must not catch clicks meant for the canvas. */
+#game-message, #game-progress, #raw-warning { position: absolute; pointer-events: none; }
+#game-message {
+  top: 12%;
+  left: 50%;
+  width: min(640px, 90vw);
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 20px;
+  white-space: pre-line;
+  text-shadow: 0 1px 4px #000;
+}
+#game-progress { top: 16px; left: 20px; color: #aab4c0; }
+#exit-btn { position: absolute; top: 16px; right: 20px; margin: 0; background: #161b22; }
+#raw-warning { bottom: 16px; left: 20px; right: 20px; color: #ffd27a; text-align: center; font-size: 14px; }

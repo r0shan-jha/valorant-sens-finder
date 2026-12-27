@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valorant sensitivity finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="screen-setup" class="page">
+    <h1>Valorant sensitivity finder</h1>
+    <p>Play short aim drills at several hidden sensitivities. The app compares your scores and recommends a sens.</p>
+
+    <div class="fields">
+      <label for="dpi">Mouse DPI
+        <input id="dpi" type="number" min="100" max="32000" step="any" placeholder="800">
+      </label>
+      <label for="sens">Current Valorant sens
+        <input id="sens" type="number" min="0.01" max="10" step="any" placeholder="0.4">
+      </label>
+    </div>
+    <p class="note">Use the DPI set in your mouse software.</p>
+    <p>eDPI: <strong id="edpi">?</strong>. Mouse distance for a full turn: <strong id="cm360">?</strong>.</p>
+
+    <fieldset>
+      <legend>Test length</legend>
+      <label><input type="radio" name="mode" id="mode-full" value="full" checked> Full: 16 blocks, about 15 minutes</label>
+      <label><input type="radio" name="mode" id="mode-quick" value="quick"> Quick: 5 blocks, about 5 minutes, less reliable</label>
+    </fieldset>
+
+    <p id="setup-error" class="error" role="alert"></p>
+    <button id="start-btn" type="button">Start test</button>
+    <button id="calibrate-btn" type="button" class="secondary">Check my sens</button>
+    <p class="note">"Check my sens" turns the view with your sens. Use it to confirm that one full turn matches Valorant.</p>
+
+    <h2>Past tests</h2>
+    <div id="history" class="scroll"></div>
+  </section>
+
+  <section id="screen-game" hidden>
+    <canvas id="game-canvas"></canvas>
+    <div id="game-progress"></div>
+    <button id="exit-btn" type="button" class="secondary">Exit to setup</button>
+    <div id="game-message"></div>
+    <div id="raw-warning" hidden>This browser cannot turn off Windows mouse acceleration. Turn "Enhance pointer precision" off in the Windows mouse settings.</div>
+  </section>
+
+  <section id="screen-results" class="page" hidden>
+    <h1>Your result</h1>
+    <p>Recommended sens</p>
+    <p id="recommended-sens"></p>
+    <p>Mouse distance for a full turn: <strong id="recommended-cm360"></strong></p>
+    <p>Confidence: <strong id="confidence"></strong></p>
+    <p>Good range: <strong id="good-range"></strong></p>
+    <p id="result-message"></p>
+    <canvas id="graph"></canvas>
+    <h2>Blocks</h2>
+    <div class="scroll"><table id="block-table"></table></div>
+    <button id="again-btn" type="button">Back to setup</button>
+  </section>
+
+  <script src="math.js"></script>
+  <script src="scoring.js"></script>
+  <script src="session.js"></script>
+  <script src="game.js"></script>
+  <script src="input.js"></script>
+  <script src="results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
