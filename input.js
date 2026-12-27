@@ -41,7 +41,7 @@ function createInput(canvas, handlers) {
   }
 
   document.addEventListener("mousemove", function (event) {
-    if (isLocked()) handlers.onMove(event.movementX, event.movementY);
+    if (isLocked()) handlers.onMove(event.movementX, event.movementY, event.timeStamp);
   });
 
   document.addEventListener("mousedown", function (event) {

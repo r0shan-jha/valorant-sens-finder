@@ -60,6 +60,13 @@ Slow hits and missed clicks lower your score.
 
 People score better near the sens they are used to. Repeat the test on another day before you switch.
 
+## Your flicks and your time
+
+The results screen also tells you how you aim. This does not change your score or the recommended sens.
+
+- **Your flicks** shows where your first fast movement stopped, before any correction. Past the target is an overflick. Short of it is an underflick. The table splits this by direction, distance and sensitivity, and the list says what to practise. Advice appears only when the pattern is clear.
+- **Where your time goes** splits the time per target into reacting, flicking, and correcting with the click.
+
 ## How it picks a sens
 
 1. The first round tests five sensitivities, about 0.71 to 1.41 times your current one, in random order. The full test then repeats them in reverse order, so that getting better with practice does not favour one of them.
@@ -86,6 +93,7 @@ The app is plain HTML, CSS and JavaScript with no build step.
 | `game.js` | The drills, targets and hits |
 | `input.js` | Mouse lock and raw mouse input |
 | `math.js` | Sensitivity, angle and 3D view maths |
+| `flicks.js` | Overflick and underflick assessment, and the time split |
 | `scoring.js` | Scores, curve fit and recommendation |
 | `session.js` | Which sensitivities to test, and in what order |
 | `results.js` | Results screen, graph and saved past tests |

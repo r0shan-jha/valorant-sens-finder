@@ -241,6 +241,62 @@ function resultMessage(result, settings) {
   return parts.join(" ");
 }
 
+function fillList(list, lines) {
+  list.textContent = "";
+  for (const line of lines) {
+    const item = document.createElement("li");
+    item.textContent = line;
+    list.appendChild(item);
+  }
+}
+
+function flickHeadline(all) {
+  if (all.count === 0) return "No flick could be read.";
+  let text = "You overflicked " + percent(all.past) + " of flicks";
+  if (all.past >= 0.005) text += ", by " + all.pastBy.toFixed(1) + " degrees on average";
+  text += ". You underflicked " + percent(all.short);
+  if (all.short >= 0.005) text += ", by " + all.shortBy.toFixed(1) + " degrees on average";
+  return text + ". " + percent(all.on) + " landed on the target.";
+}
+
+function renderFlicks(aim) {
+  const flicks = aim.flicks;
+  document.getElementById("flick-headline").textContent = flickHeadline(flicks.all);
+  fillList(document.getElementById("flick-advice"), flicks.advice);
+  fillTable(document.getElementById("flick-table"),
+    ["Group", "Flicks", "Overflick", "Underflick", "Beside", "On target", "Average landing"],
+    flicks.rows.map(function (g) {
+      const size = Math.abs(g.error).toFixed(1);
+      return [g.name, g.count, percent(g.past), percent(g.short), percent(g.side), percent(g.on),
+        size === "0.0" ? "level" : size + "\u00b0 " + (g.error > 0 ? "past" : "short")];
+    }));
+  document.getElementById("flick-note").textContent =
+    "This reads where your first fast movement stopped, before any correction. Read " +
+    flicks.all.count + " of " + aim.flickTotal + " flicks. It does not change your score or recommended sens.";
+}
+
+function renderTimes(aim) {
+  const box = document.getElementById("time-bars");
+  box.textContent = "";
+  function add(parent, tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text) element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+  for (const t of aim.times) {
+    add(box, "p", "time-label", t.name + ": " + Math.round(t.total) + " ms per target");
+    const bar = add(box, "div", "time-bar");
+    const key = add(box, "div", "time-key");
+    for (const part of [["react", "Reacting"], ["flick", "Flicking"], ["correct", "Correcting"]]) {
+      add(bar, "div", "part-" + part[0]).style.flex = t[part[0]] + " 0 0";
+      add(key, "span", "part-" + part[0], part[1] + " " + Math.round(t[part[0]]) + " ms");
+    }
+  }
+  fillList(document.getElementById("time-advice"), aim.timeAdvice);
+}
+
 function renderResults(result, blocks, settings) {
   function put(id, text) {
     document.getElementById(id).textContent = text;
@@ -258,4 +314,8 @@ function renderResults(result, blocks, settings) {
         b.track.toFixed(1), b.score.toFixed(1)];
     }));
   drawGraph(document.getElementById("graph"), blocks, result, settings.sens);
+
+  const aim = assessAim(blocks, settings.sens);
+  renderFlicks(aim);
+  renderTimes(aim);
 }

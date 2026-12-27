@@ -16,6 +16,8 @@ function createBlock(sens, rng, startMs) {
   let shownAt = startMs;    // when the current click target appeared
   let times = [];           // times of the current click drill
   let path = null;          // movement of the tracking target
+  let aimPath = [];         // where the view pointed since the click target appeared
+  const records = [];       // one entry per finished click target, read by flicks.js
   let trackedUntil = 0;     // last moment counted in the tracking drill
   let onTargetMs = 0;
   const scores = { flick: 0, micro: 0, track: 0 };
@@ -52,6 +54,7 @@ function createBlock(sens, rng, startMs) {
       radius: drill.radius
     };
     shownAt = atMs;
+    aimPath = [{ t: atMs, yaw: block.yaw, pitch: block.pitch }];
   }
 
   function sway(t) {
@@ -103,6 +106,7 @@ function createBlock(sens, rng, startMs) {
         flick: scores.flick,
         micro: scores.micro,
         track: scores.track,
+        records: records,
         score: clamp(blockScore(scores.flick, scores.micro, scores.track), 0, 100)
       };
     } else {
@@ -112,16 +116,30 @@ function createBlock(sens, rng, startMs) {
   }
 
   // Records one finished target of a click drill, then shows the next or ends the drill.
-  function finishTarget(timeMs, atMs) {
+  function finishTarget(timeMs, atMs, hit) {
+    records.push({
+      drill: block.phase,
+      sens: block.sens,
+      target: block.target,
+      shownAt: shownAt,
+      endMs: atMs,
+      hit: hit,
+      path: aimPath
+    });
     times.push(timeMs);
     if (times.length >= DRILLS[block.phase].targets) endDrill(atMs);
     else placeTarget(atMs);
   }
 
-  function move(dx, dy) {
+  function move(dx, dy, atMs) {
     const step = degreesPerCount(block.sens);
     block.yaw += dx * step;
     block.pitch = clamp(block.pitch - dy * step, -89, 89);
+    if (isClickDrill()) {
+      // An event can be stamped just before the click that placed the target.
+      const last = aimPath[aimPath.length - 1];
+      aimPath.push({ t: Math.max(last.t, atMs), yaw: block.yaw, pitch: block.pitch });
+    }
   }
 
   function click(nowMs) {
@@ -134,7 +152,7 @@ function createBlock(sens, rng, startMs) {
     }
     block.hits++;
     if (block.phase === "warmup") placeTarget(nowMs);
-    else finishTarget(nowMs - shownAt, nowMs);
+    else finishTarget(nowMs - shownAt, nowMs, true);
   }
 
   // Each pass handles one event at the moment it was due, until none is left.
@@ -147,7 +165,7 @@ function createBlock(sens, rng, startMs) {
       } else if (isClickDrill()) {
         const timeout = shownAt + TARGET_TIMEOUT_MS;
         if (nowMs < timeout) return;
-        finishTarget(TARGET_TIMEOUT_MS, timeout);
+        finishTarget(TARGET_TIMEOUT_MS, timeout, false);
       } else {
         const end = phaseStart + DRILLS[block.phase].lengthMs;
         if (block.phase === "track") countTracking(Math.min(nowMs, end));

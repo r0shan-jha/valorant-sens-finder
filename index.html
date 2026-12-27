@@ -54,6 +54,15 @@
     <p>Good range: <strong id="good-range"></strong></p>
     <p id="result-message"></p>
     <canvas id="graph"></canvas>
+    <h2>Your flicks</h2>
+    <p id="flick-headline"></p>
+    <ul id="flick-advice"></ul>
+    <div class="scroll"><table id="flick-table"></table></div>
+    <p id="flick-note" class="note"></p>
+    <h2>Where your time goes</h2>
+    <div id="time-bars"></div>
+    <ul id="time-advice"></ul>
+    <p class="note">Average time per target you hit. Reacting is the time until you move. Flicking is the first fast movement. Correcting is everything after it, including the click.</p>
     <h2>Blocks</h2>
     <div class="scroll"><table id="block-table"></table></div>
     <button id="again-btn" type="button">Back to setup</button>
@@ -61,6 +70,7 @@
 
   <script src="math.js"></script>
   <script src="scoring.js"></script>
+  <script src="flicks.js"></script>
   <script src="session.js"></script>
   <script src="game.js"></script>
   <script src="input.js"></script>

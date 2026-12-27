@@ -151,7 +151,8 @@ window.app = {
       score: r.score,
       flick: r.flick,
       micro: r.micro,
-      track: r.track
+      track: r.track,
+      records: r.records
     });
     app.block = null;
     app.blockIndex++;
@@ -197,9 +198,9 @@ window.app = {
 
   // Input
 
-  function onMove(dx, dy) {
+  function onMove(dx, dy, atMs) {
     if (app.screen === "playing" && app.block) {
-      app.block.move(dx, dy);
+      app.block.move(dx, dy, atMs);
     } else if (app.screen === "calibrate") {
       const step = degreesPerCount(app.settings.sens);
       calibration.yaw += dx * step;

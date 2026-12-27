@@ -42,12 +42,12 @@ button {
   border: 1px solid #ff5a5f;
   border-radius: 6px;
   background: #ff5a5f;
-  color: #14070a;
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-button.secondary { background: transparent; border-color: #56606d; color: #e6edf3; }
+button.secondary { background: transparent; border-color: #56606d; color: #ffffff; }
 button:hover { filter: brightness(1.12); }
 :focus-visible { outline: 2px solid #7dfcff; outline-offset: 2px; }
 
@@ -58,6 +58,15 @@ th, td { padding: 6px 8px; border-bottom: 1px solid #2b323c; text-align: left; }
 #recommended-sens { margin: 0; font-size: 64px; font-weight: 700; line-height: 1.1; }
 #recommended-sens, #graph { color: #3fb950; }
 #graph { display: block; width: 100%; height: 360px; margin-top: 24px; }
+#flick-advice, #time-advice { padding-left: 20px; }
+.time-label { margin: 12px 0 4px; font-size: 14px; }
+.time-bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
+.time-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; font-size: 14px; }
+.time-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--part); }
+.time-bar div { background: var(--part); }
+.part-react { --part: #58a6ff; }
+.part-flick { --part: #ffa657; }
+.part-correct { --part: #d2a8ff; }
 #again-btn { margin-top: 24px; }
 
 #screen-game { position: fixed; inset: 0; overflow: hidden; user-select: none; }
